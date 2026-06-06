@@ -6,6 +6,7 @@ import NfcManager, {
   NfcError,
 } from 'react-native-nfc-manager';
 import {getOutlet} from 'reconnect.js';
+import * as Icao9303Reader from './icao9303/reader';
 
 let beforeTransceive = null;
 
@@ -309,6 +310,64 @@ class NfcProxy {
       }
 
       return [result, responses];
+    },
+  );
+
+  readIcaoDG1 = withAndroidPrompt(
+    async ({documentNumber, dateOfBirth, dateOfExpiry}) => {
+      let result = null;
+
+      try {
+        await NfcManager.requestTechnology([NfcTech.IsoDep]);
+
+        result = await Icao9303Reader.readDG1({
+          documentNumber,
+          dateOfBirth,
+          dateOfExpiry,
+          transceive: (apdu) => NfcManager.isoDepHandler.transceive(apdu),
+        });
+
+        if (Platform.OS === 'ios') {
+          await NfcManager.setAlertMessageIOS('Success');
+        }
+      } catch (ex) {
+        console.warn(ex);
+        handleException(ex);
+        throw ex;
+      } finally {
+        NfcManager.cancelTechnologyRequest();
+      }
+
+      return result;
+    },
+  );
+
+  readIcaoFull = withAndroidPrompt(
+    async ({documentNumber, dateOfBirth, dateOfExpiry}) => {
+      let result = null;
+
+      try {
+        await NfcManager.requestTechnology([NfcTech.IsoDep]);
+
+        result = await Icao9303Reader.readAllDG({
+          documentNumber,
+          dateOfBirth,
+          dateOfExpiry,
+          transceive: (apdu) => NfcManager.isoDepHandler.transceive(apdu),
+        });
+
+        if (Platform.OS === 'ios') {
+          await NfcManager.setAlertMessageIOS('Success');
+        }
+      } catch (ex) {
+        console.warn(ex);
+        handleException(ex);
+        throw ex;
+      } finally {
+        NfcManager.cancelTechnologyRequest();
+      }
+
+      return result;
     },
   );
 

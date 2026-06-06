@@ -14,6 +14,7 @@ import NdefWriteScreen from './Screens/NdefWrite';
 import ToolKitScreen from './Screens/Toolkit';
 import TagKitScreen from './Screens/TagKit';
 import CustomTransceiveScreen from './Screens/CustomTransceive';
+import CccdReaderScreen from './Screens/CccdReader';
 import SettingsScreen from './Screens/Settings';
 import SavedRecordScreen from './Screens/SavedRecord';
 import NfcPromptAndroid from './Components/NfcPromptAndroid';
@@ -91,7 +92,12 @@ function Main(props) {
       screenOptions={{
         header: (headerProps) => {
           const {navigation, back, options, route} = headerProps;
-          const excludedScreens = ['Home', 'NdefWrite', 'CustomTransceive'];
+          const excludedScreens = [
+            'Home',
+            'NdefWrite',
+            'CustomTransceive',
+            'CccdReader',
+          ];
 
           if (excludedScreens.findIndex((name) => name === route?.name) > -1) {
             return null;
@@ -121,6 +127,11 @@ function Main(props) {
         name="CustomTransceive"
         component={CustomTransceiveScreen}
         options={{title: 'CUSTOM TRANSCEIVE'}}
+      />
+      <MainStack.Screen
+        name="CccdReader"
+        component={CccdReaderScreen}
+        options={{title: 'CCCD ICAO DG1'}}
       />
       <MainStack.Screen
         name="SavedRecord"

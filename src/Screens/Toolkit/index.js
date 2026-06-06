@@ -19,6 +19,20 @@ function ToolKitScreen(props) {
 
       <ScrollView style={{flex: 1, backgroundColor: 'white'}}>
         <List.Section>
+          <List.Subheader>Identity / ICAO 9303</List.Subheader>
+          <List.Item
+            title="CCCD DG1 Reader"
+            description="Read ICAO 9303 DG1 via IsoDep and BAC"
+            left={NfcIcons.TransceiveIcon}
+            onPress={() =>
+              navigation.navigate('Main', {
+                screen: 'CccdReader',
+              })
+            }
+          />
+        </List.Section>
+
+        <List.Section>
           <List.Subheader>Ndef</List.Subheader>
           <List.Item
             title="Make Read Only"

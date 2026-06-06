@@ -19,6 +19,7 @@ const readSignature = {
       try {
         const tag = await NfcManager.getTag();
         console.warn('tag', tag);
+        console.log(JSON.stringify(tag, null, 2));
         const sig = resps[1]
           .reduce((acc, byte) => {
             return acc + ('00' + byte.toString(16).toUpperCase()).slice(-2);

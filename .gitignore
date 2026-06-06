@@ -27,6 +27,7 @@ DerivedData
 build/
 .idea
 .gradle
+.gradle-project-cache/
 local.properties
 *.iml
 *.hprof
